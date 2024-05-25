@@ -134,12 +134,12 @@ func (c *InboundContext) ResetRuleMatchCache() {
 
 func (c *InboundContext) DomainForMatch() string {
 	var domain string
-	if c.SniffHost != "" {
-		domain = c.SniffHost
-	} else if c.Domain != "" {
-		domain = c.Domain
-	} else {
+	if c.Destination.IsFqdn() {
 		domain = c.Destination.Fqdn
+	} else if c.SniffHost != "" {
+		domain = c.SniffHost
+	} else {
+		domain = c.Domain
 	}
 	return strings.ToLower(strings.TrimSuffix(domain, "."))
 }

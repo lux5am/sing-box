@@ -316,7 +316,7 @@ func QUICClientHello(ctx context.Context, metadata *adapter.InboundContext, pack
 		return E.Cause1(ErrNeedMoreData, err)
 	}
 	if domain := M.ParseSocksaddrHostPort(fingerprint.ServerName, 0).Fqdn; domain != "" && (domain != metadata.ECHPublicName || !slices.Contains(fingerprint.Extensions, extensionEncryptedClientHello)) {
-		metadata.Domain = domain
+		metadata.SniffHost = domain
 	}
 	for metadata.Client == "" {
 		if len(frameTypeList) == 1 {

@@ -66,6 +66,7 @@ type InboundContext struct {
 	Protocol     string
 	Domain       string
 	Client       string
+	SniffHost    string
 	SniffContext any
 	SnifferNames []string
 	SniffError   error
@@ -132,8 +133,12 @@ func (c *InboundContext) ResetRuleMatchCache() {
 }
 
 func (c *InboundContext) DomainForMatch() string {
-	domain := c.Domain
-	if domain == "" {
+	var domain string
+	if c.SniffHost != "" {
+		domain = c.SniffHost
+	} else if c.Domain != "" {
+		domain = c.Domain
+	} else {
 		domain = c.Destination.Fqdn
 	}
 	return strings.ToLower(strings.TrimSuffix(domain, "."))

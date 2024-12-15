@@ -150,7 +150,7 @@ func (r *Router) routeConnection(ctx context.Context, conn net.Conn, metadata ad
 	if selectedRule == nil {
 		selectedOutbound = r.outbound.Default()
 	}
-	chain, err := resolveOutbound(selectedOutbound, &metadata)
+	chain, err := ResolveOutbound(selectedOutbound, &metadata)
 	if err != nil {
 		buf.ReleaseMulti(buffers)
 		return err
@@ -177,7 +177,7 @@ func (r *Router) routeConnection(ctx context.Context, conn net.Conn, metadata ad
 	return nil
 }
 
-func resolveOutbound(outbound adapter.Outbound, metadata *adapter.InboundContext) ([]adapter.Outbound, error) {
+func ResolveOutbound(outbound adapter.Outbound, metadata *adapter.InboundContext) ([]adapter.Outbound, error) {
 	network := metadata.Network
 	chain := []adapter.Outbound{outbound}
 	for {
@@ -326,7 +326,7 @@ func (r *Router) routePacketConnection(ctx context.Context, conn N.PacketConn, m
 	if selectedRule == nil || selectReturn {
 		selectedOutbound = r.outbound.Default()
 	}
-	chain, err := resolveOutbound(selectedOutbound, &metadata)
+	chain, err := ResolveOutbound(selectedOutbound, &metadata)
 	if err != nil {
 		N.ReleaseMultiPacketBuffer(packetBuffers)
 		return conn, err
@@ -499,7 +499,7 @@ func (r *Router) preMatchFlow(ctx context.Context, metadata *adapter.InboundCont
 			return continueResult
 		}
 	}
-	chain, err := resolveOutbound(outbound, metadata)
+	chain, err := ResolveOutbound(outbound, metadata)
 	if err != nil {
 		return continueResult
 	}

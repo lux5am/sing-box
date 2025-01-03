@@ -275,6 +275,9 @@ func (s *Outbound) DialContext(ctx context.Context, network string, destination 
 	if N.NetworkName(network) != N.NetworkTCP {
 		return nil, E.Extend(N.ErrUnknownNetwork, network)
 	}
+	if metadata := adapter.ContextFrom(ctx); metadata != nil {
+		metadata.SetRemoteDst(s.serverAddr)
+	}
 	client, err := s.connect(ctx)
 	if err != nil {
 		return nil, err

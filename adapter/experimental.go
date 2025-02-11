@@ -168,3 +168,6 @@ type URLTestGroup interface {
 	PerformUpdateCheck()
 }
 
+type FallbackGroup interface {
+	URLTestGroup
+}

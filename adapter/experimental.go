@@ -171,3 +171,7 @@ type URLTestGroup interface {
 type FallbackGroup interface {
 	URLTestGroup
 }
+
+type LoadBalanceGroup interface {
+	OutboundGroup
+}

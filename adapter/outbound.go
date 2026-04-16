@@ -16,6 +16,9 @@ import (
 // Note: for proxy protocols, outbound creates early connections by default.
 
 type Outbound interface {
+	Port() int
+	SetPort(port uint16)
+	SetTag(tag string)
 	Type() string
 	Tag() string
 	Network() []string
@@ -62,6 +65,10 @@ type OutboundManager interface {
 	BindReference(reference option.OutboundReference, tag *string) error
 	Default() Outbound
 	Create(ctx context.Context, router Router, logger log.ContextLogger, tag string, outboundType string, options any) error
+	OutboundsWithProvider() []Outbound
+	OutboundWithProvider(tag string) (Outbound, bool)
+	DefaultDirect() Outbound
+	CreateOutbound(ctx context.Context, router Router, logger log.ContextLogger, tag string, outboundType string, options any) (Outbound, error)
 }
 
 func BindOutboundReference(ctx context.Context, reference option.OutboundReference, tag *string) error {

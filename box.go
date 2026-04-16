@@ -9,6 +9,7 @@ import (
 	boxCertificate "github.com/sagernet/sing-box/adapter/certificate"
 	"github.com/sagernet/sing-box/adapter/inbound"
 	"github.com/sagernet/sing-box/adapter/outbound"
+	"github.com/sagernet/sing-box/adapter/provider"
 	boxService "github.com/sagernet/sing-box/adapter/service"
 	"github.com/sagernet/sing-box/common/certificate"
 	"github.com/sagernet/sing-box/common/dialer"
@@ -47,6 +48,7 @@ type Box struct {
 	network             *route.NetworkManager
 	inbound             *inbound.Manager
 	outbound            *outbound.Manager
+	provider            *provider.Manager
 	service             *boxService.Manager
 	certificateProvider *boxCertificate.Manager
 	dnsTransport        *dns.TransportManager
@@ -213,11 +215,13 @@ func New(options Options) (*Box, error) {
 	dnsOptions := common.PtrValueOrDefault(options.DNS)
 	inboundManager := inbound.NewManager(inboundRegistry)
 	outboundManager := outbound.NewManager(outboundRegistry, endpointRegistry, routeOptions.Final)
+	providerManager := provider.NewManager(logFactory, outboundManager)
 	dnsTransportManager := dns.NewTransportManager(dnsTransportRegistry, outboundManager, dnsOptions.Final)
 	serviceManager := boxService.NewManager(serviceRegistry)
 	certificateProviderManager := boxCertificate.NewManager(certificateProviderRegistry)
 	service.MustRegister[adapter.InboundManager](ctx, inboundManager)
 	service.MustRegister[adapter.OutboundManager](ctx, outboundManager)
+	service.MustRegister[adapter.OutboundProviderManager](ctx, providerManager)
 	service.MustRegister[adapter.DNSTransportManager](ctx, dnsTransportManager)
 	service.MustRegister[adapter.ServiceManager](ctx, serviceManager)
 	service.MustRegister[adapter.CertificateProviderManager](ctx, certificateProviderManager)
@@ -353,6 +357,23 @@ func New(options Options) (*Box, error) {
 			return nil, E.Cause(err, "initialize service[", i, "]")
 		}
 	}
+	for i, providerOptions := range options.OutboundProviders {
+		var tag string
+		if providerOptions.Tag != "" {
+			tag = providerOptions.Tag
+		} else {
+			tag = F.ToString(i)
+		}
+		err = providerManager.Create(
+			ctx,
+			router,
+			tag,
+			providerOptions,
+		)
+		if err != nil {
+			return nil, E.Cause(err, "initialize outbound provider[", i, "]")
+		}
+	}
 	for i, outboundOptions := range options.Outbounds {
 		var tag string
 		if outboundOptions.Tag != "" {
@@ -465,7 +486,7 @@ func New(options Options) (*Box, error) {
 			"direct",
 			option.DirectOutboundOptions{},
 		)
-	})
+	}, providerManager)
 	if err != nil {
 		return nil, err
 	}
@@ -493,6 +514,7 @@ func New(options Options) (*Box, error) {
 		network:             networkManager,
 		inbound:             inboundManager,
 		outbound:            outboundManager,
+		provider:            providerManager,
 		dnsTransport:        dnsTransportManager,
 		service:             serviceManager,
 		certificateProvider: certificateProviderManager,
@@ -589,6 +611,7 @@ func (s *Box) initializeCore() error {
 		boxComponent{"dns-router", s.dnsRouter},
 		boxComponent{"connection", s.connection},
 		boxComponent{"router", s.router},
+		boxComponent{"provider", s.provider},
 		boxComponent{"outbound", s.outbound},
 	)
 }
@@ -596,6 +619,7 @@ func (s *Box) initializeCore() error {
 func (s *Box) startCore() error {
 	return s.startComponents(adapter.StartStateStart,
 		boxComponent{"network", s.network},
+		boxComponent{"provider", s.provider},
 		boxComponent{"outbound", s.outbound},
 		boxComponent{"dns-transport", s.dnsTransport},
 		boxComponent{s.httpClientService.Name(), s.httpClientService},
@@ -669,6 +693,7 @@ func (s *Box) start() error {
 	err = s.startComponents(adapter.StartStatePostStart,
 		boxComponent{"network", s.network},
 		boxComponent{"outbound", s.outbound},
+		boxComponent{"provider", s.provider},
 		boxComponent{"router", s.router},
 		boxComponent{"inbound", s.inbound},
 		boxComponent{"service", s.service},

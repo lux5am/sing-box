@@ -1172,12 +1172,11 @@ func (r *Router) recordReverseMapping(message *mDNS.Msg, response *mDNS.Msg, tra
 		if !address.IsValid() {
 			continue
 		}
-		lifetime := time.Duration(max(answer.Header().Ttl, 1)) * time.Second
-		mappedDomain, expireAt, loaded := r.dnsReverseMapping.GetWithLifetime(address)
-		if loaded && mappedDomain == domain && time.Until(expireAt) >= lifetime {
+		mappedDomain, loaded := r.dnsReverseMapping.Get(address)
+		if loaded && mappedDomain == domain {
 			continue
 		}
-		r.dnsReverseMapping.AddWithLifetime(address, domain, lifetime)
+		r.dnsReverseMapping.Add(address, domain)
 	}
 }
 

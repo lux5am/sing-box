@@ -7005,12 +7005,7 @@
 <td>Managed by Android</td>
 </tr>
 <tr>
-<td><code>inet4_address</code></td>
-<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></svg></span></td>
-<td>/</td>
-</tr>
-<tr>
-<td><code>inet6_address</code></td>
+<td><code>address</code></td>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></svg></span></td>
 <td>/</td>
 </tr>
@@ -7018,11 +7013,6 @@
 <td><code>mtu</code></td>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></svg></span></td>
 <td>/</td>
-</tr>
-<tr>
-<td><code>gso</code></td>
-<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></span></td>
-<td>No permission</td>
 </tr>
 <tr>
 <td><code>auto_route</code></td>
@@ -7035,22 +7025,12 @@
 <td>Not implemented</td>
 </tr>
 <tr>
-<td><code>inet4_route_address</code></td>
+<td><code>route_address</code></td>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></svg></span></td>
 <td>/</td>
 </tr>
 <tr>
-<td><code>inet6_route_address</code></td>
-<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></svg></span></td>
-<td>/</td>
-</tr>
-<tr>
-<td><code>inet4_route_exclude_address</code></td>
-<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></svg></span></td>
-<td>/</td>
-</tr>
-<tr>
-<td><code>inet6_route_exclude_address</code></td>
+<td><code>route_exclude_address</code></td>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></svg></span></td>
 <td>/</td>
 </tr>
@@ -7157,6 +7137,16 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">Google Play version</p>
+<p>Google Play does not allow SFA to use the <code>QUERY_ALL_PACKAGES</code> permission,
+so the Google Play version requires Shizuku, Root or Xposed to use per-app proxy and <code>package_name</code> rules.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">System DNS</p>
+<p>Android standard system DNS queries are sent by <code>netd</code> on behalf of apps,
+so the originating app is not visible to DNS rules; configure <code>package_name</code> in <code>route.rules</code> instead.</p>
+</div>
 <h3 id="override">Override</h3>
 <p>Overrides profile configuration items with platform-specific values.</p>
 <h4 id="per-app-proxy">Per-app proxy</h4>
@@ -7165,10 +7155,16 @@ override the <code>include_package</code> and <code>exclude_package</code> confi
 <p>In particular, the selector also provides the “China apps” scanning feature, providing Chinese users with an excellent
 experience to bypass apps that do not require a proxy. Specifically, by scanning China application or SDK
 characteristics through dex class path and other means, there will be almost no missed reports.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lockdown</p>
+<p>Per-app proxy cannot be used together with the system <em>Always-on VPN</em> and <em>Block connections without VPN</em> (Lockdown),
+since Android blocks the network access of apps excluded from the VPN.
+Instead, bypass apps with <code>package_name</code> in <code>route.rules</code> and route them to a <code>direct</code> outbound.</p>
+</div>
 <h3 id="chore">Chore</h3>
 <ul>
 <li>The working directory is located at <code>/sdcard/Android/data/io.nekohasekai.sfa/files</code> (External files directory)</li>
-<li>Crash logs is located in <code>$working_directory/stderr.log</code></li>
+<li>Crash logs are archived under <code>$working_directory/crash_reports</code></li>
 </ul>
 
 

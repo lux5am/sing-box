@@ -669,6 +669,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#路由规则动作中的数字-fallback_delay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        路由规则动作中的数字 fallback_delay
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7230,6 +7241,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#路由规则动作中的数字-fallback_delay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        路由规则动作中的数字 fallback_delay
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7624,6 +7646,12 @@
 <p>TUN 的 <code>stack</code> 参数已废弃，并将在 sing-box 1.17.0 中被移除。</p>
 <p>自 1.15.0 起，sing-tun 使用自有 TCP/IP stack，极限性能、能效以及内存占用均大幅领先于所有旧实现。
 移除 <code>stack</code> 参数以使用，参阅<a href="/zh/migration/#迁移-tun-stack">迁移指南</a>。</p>
+<p><code>with_gvisor</code> <a href="/zh/installation/build-from-source/#构建标记">构建标记</a>已不再默认启用；
+未包含该构建标记时配置 <code>gvisor</code> 或 <code>mixed</code> 将触发废弃警告并自动回退至 sing-tun 自有的 TCP/IP stack。</p>
+<h4 id="路由规则动作中的数字-fallback_delay">路由规则动作中的数字 <code>fallback_delay</code></h4>
+<p>路由规则动作中的数字格式 <code>fallback_delay</code> 已废弃，
+请使用持续时间字符串（如 <code>"300ms"</code>）代替。</p>
+<p>旧格式将在 sing-box 1.17.0 中被移除。</p>
 <h2 id="1140">1.14.0</h2>
 <h4 id="旧版远程规则集-download_detour-选项">旧版远程规则集 <code>download_detour</code> 选项</h4>
 <p>旧版远程规则集 <code>download_detour</code> 选项已废弃，

@@ -4307,39 +4307,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#max_connections" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_connections
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#min_streams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        min_streams
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#max_streams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_streams
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#permit_without_stream" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7363,39 +7330,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#max_connections" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_connections
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#min_streams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        min_streams
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#max_streams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_streams
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#permit_without_stream" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7593,11 +7527,8 @@ It's basically duplicate encryption. And Xray-core is not compatible with v2ray-
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">"service_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TunService"</span><span class="p">,</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">"idle_timeout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15s"</span><span class="p">,</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">"ping_timeout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15s"</span><span class="p">,</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">"max_connections"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">"min_streams"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="nt">"max_streams"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span><span class="nt">"permit_without_stream"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">}</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">"permit_without_stream"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">}</span>
 </code></pre></div>
 <h4 id="service_name">service_name</h4>
 <p>Service name of gRPC.</p>
@@ -7613,21 +7544,12 @@ it pings the client to check if the connection is still active.</p>
 If no activity is detected, the connection will be closed.</p>
 <p>In default gRPC server/client:</p>
 <p>It has the same behavior as the corresponding setting in HTTP transport.</p>
-<p>Disabled by default.</p>
-<h4 id="max_connections">max_connections</h4>
-<p>Maximum connections.</p>
-<p>Conflict with <code>max_streams</code>.</p>
-<h4 id="min_streams">min_streams</h4>
-<p>Minimum multiplexed streams in a connection before opening a new connection.</p>
-<p>Conflict with <code>max_streams</code>.</p>
-<h4 id="max_streams">max_streams</h4>
-<p>Maximum multiplexed streams in a connection before opening a new connection.</p>
-<p>Conflict with <code>max_connections</code> and <code>min_streams</code>.</p>
 <h4 id="permit_without_stream">permit_without_stream</h4>
 <p>In standard gRPC client:</p>
 <p>If enabled, the client transport sends keepalive pings even with no active connections.
 If disabled, when there are no active connections, <code>idle_timeout</code> and <code>ping_timeout</code> will be ignored and no keepalive
 pings will be sent.</p>
+<p>Disabled by default.</p>
 <h3 id="httpupgrade">HTTPUpgrade</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"httpupgrade"</span><span class="p">,</span>

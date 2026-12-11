@@ -669,6 +669,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#numeric-fallback_delay-in-route-rule-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numeric fallback_delay in route rule actions
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7230,6 +7241,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#numeric-fallback_delay-in-route-rule-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numeric fallback_delay in route rule actions
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7625,6 +7647,12 @@
 <p>Since 1.15.0, sing-tun uses its own TCP/IP stack, with substantial improvements over all previous
 implementations in peak performance, energy efficiency, and memory usage.
 Remove the <code>stack</code> option to use it, see <a href="/migration/#migrate-tun-stack">Migration</a>.</p>
+<p>The <code>with_gvisor</code> <a href="/installation/build-from-source/#build-tags">build tag</a> is no longer included by default;
+configuring <code>gvisor</code> or <code>mixed</code> without it triggers a deprecation warning and falls back to sing-tun's own TCP/IP stack.</p>
+<h4 id="numeric-fallback_delay-in-route-rule-actions">Numeric <code>fallback_delay</code> in route rule actions</h4>
+<p>Numeric <code>fallback_delay</code> in route rule actions is deprecated,
+use a duration string (such as <code>"300ms"</code>) instead.</p>
+<p>Old format will be removed in sing-box 1.17.0.</p>
 <h2 id="1140">1.14.0</h2>
 <h4 id="legacy-download_detour-remote-rule-set-option">Legacy <code>download_detour</code> remote rule-set option</h4>
 <p>Legacy <code>download_detour</code> remote rule-set option is deprecated,

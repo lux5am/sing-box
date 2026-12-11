@@ -4307,39 +4307,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#max_connections" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_connections
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#min_streams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        min_streams
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#max_streams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_streams
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#permit_without_stream" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7363,39 +7330,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#max_connections" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_connections
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#min_streams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        min_streams
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#max_streams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_streams
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#permit_without_stream" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7586,11 +7520,8 @@ sing-box 使用与 V2Ray 相同的行为，但请注意，该行为在 <code>Web
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">"service_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TunService"</span><span class="p">,</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">"idle_timeout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15s"</span><span class="p">,</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">"ping_timeout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15s"</span><span class="p">,</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">"max_connections"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">"min_streams"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="nt">"max_streams"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span><span class="nt">"permit_without_stream"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">}</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">"permit_without_stream"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">}</span>
 </code></pre></div>
 <h4 id="service_name">service_name</h4>
 <p>gRPC 服务名称。</p>
@@ -7604,15 +7535,6 @@ sing-box 使用与 V2Ray 相同的行为，但请注意，该行为在 <code>Web
 <p>经过一段时间之后，客户端将执行 keepalive 检查并等待活动。如果没有检测到任何活动，则会关闭连接。</p>
 <p>在默认 gRPC 服务器/客户端：</p>
 <p>它的行为与 HTTP 传输层中的相应设置相同。</p>
-<h4 id="max_connections">max_connections</h4>
-<p>最大连接数量。</p>
-<p>与 <code>max_streams</code> 冲突。</p>
-<h4 id="min_streams">min_streams</h4>
-<p>在打开新连接之前，连接中的最小多路复用流数量。</p>
-<p>与 <code>max_streams</code> 冲突。</p>
-<h4 id="max_streams">max_streams</h4>
-<p>在打开新连接之前，连接中的最大多路复用流数量。</p>
-<p>与 <code>max_connections</code> 和 <code>min_streams</code> 冲突。</p>
 <h4 id="permit_without_stream">permit_without_stream</h4>
 <p>在标准 gRPC 客户端：</p>
 <p>如果启用，客户端传输即使没有活动连接也会发送 keepalive ping。如果禁用，则在没有活动连接时，将忽略 <code>idle_timeout</code> 和 <code>ping_timeout</code>，并且不会发送 keepalive ping。</p>

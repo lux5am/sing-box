@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://sing-box.sagernet.org/configuration/endpoint/masque-client/">
       
       
-        <link rel="prev" href="../openvpn-server/">
+        <link rel="prev" href="../ikev2-server/">
       
       
         <link rel="next" href="../masque-server/">
@@ -2123,6 +2123,8 @@
       
         
       
+        
+      
     
     
     
@@ -2618,6 +2620,36 @@
     
   
     OpenVPN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dns/server/ikev2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4c1.11 0 2 .89 2 2v12c0 1.11-.89 2-2 2H4c-1.11 0-2-.89-2-2V6c0-1.11.89-2 2-2zM8.5 15V9H7.25v3.5L4.75 9H3.5v6h1.25v-3.5L7.3 15zm5-4.74V9h-4v6h4v-1.25H11v-1.11h2.5v-1.26H11v-1.12zm7 3.74V9h-1.25v4.5h-1.12V10h-1.25v3.5h-1.13V9H14.5v5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    IKEv2
   
 
     
@@ -4390,6 +4422,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -4593,6 +4629,62 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../ikev2-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IKEv2 Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ikev2-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IKEv2 Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -4723,6 +4815,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#path" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4767,10 +4870,43 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#http2_connect_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        http2_connect_mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capsule_include_context_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        capsule_include_context_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tls" class="md-nav__link">
     <span class="md-ellipsis">
       
         tls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        address
       
     </span>
   </a>
@@ -7141,6 +7277,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#path" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7185,10 +7332,43 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#http2_connect_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        http2_connect_mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capsule_include_context_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        capsule_include_context_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tls" class="md-nav__link">
     <span class="md-ellipsis">
       
         tls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        address
       
     </span>
   </a>
@@ -7330,21 +7510,25 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nt">"server_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">443</span><span class="p">,</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="nt">"headers"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="nt">"disable_version_fallback"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="nt">"tls"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="nt">"advertise_routes"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="nt">"mtu"</span><span class="p">:</span><span class="w"> </span><span class="mi">1280</span><span class="p">,</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">  </span><span class="nt">"on_demand"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">  </span><span class="err">...</span><span class="w"> </span><span class="c1">// HTTP2 Fields / QUIC Fields</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">  </span><span class="err">...</span><span class="w"> </span><span class="c1">// UDP NAT Fields</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">  </span><span class="err">...</span><span class="w"> </span><span class="c1">// Dial Fields</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="p">}</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="nt">"protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"connect-ip"</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="nt">"headers"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="nt">"disable_version_fallback"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="nt">"http2_connect_mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"extended"</span><span class="p">,</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="nt">"capsule_include_context_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">  </span><span class="nt">"tls"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">  </span><span class="nt">"advertise_routes"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">  </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">  </span><span class="nt">"mtu"</span><span class="p">:</span><span class="w"> </span><span class="mi">1280</span><span class="p">,</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">  </span><span class="nt">"on_demand"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">  </span><span class="err">...</span><span class="w"> </span><span class="c1">// HTTP2 Fields / QUIC Fields</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">  </span><span class="err">...</span><span class="w"> </span><span class="c1">// UDP NAT Fields</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">  </span><span class="err">...</span><span class="w"> </span><span class="c1">// Dial Fields</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="p">}</span>
 </code></pre></div>
 <div class="admonition note">
 <p>You can ignore the JSON Array [] tag when the content is only one item</p>
@@ -7360,6 +7544,9 @@
 <p>Basic authorization username.</p>
 <h3 id="password">password</h3>
 <p>Basic authorization password.</p>
+<h3 id="protocol">protocol</h3>
+<p>Protocol token sent in the HTTP/1.1 <code>Upgrade</code> header or the HTTP/2 and HTTP/3 Extended CONNECT <code>:protocol</code> pseudo-header.</p>
+<p>Defaults to <code>connect-ip</code>.</p>
 <h3 id="path">path</h3>
 <p>URI template path of the IP proxying resource, may contain the <code>target</code> and <code>ipproto</code> variables.</p>
 <p><code>/.well-known/masque/ip/{target}/{ipproto}/</code> is used by default.</p>
@@ -7372,9 +7559,25 @@
 <p>When <code>2</code>, <a href="#quic-fields">QUIC Fields</a> are replaced by <a href="#http2-fields">HTTP2 Fields</a>.</p>
 <h3 id="disable_version_fallback">disable_version_fallback</h3>
 <p>Disable automatic fallback to lower HTTP version.</p>
+<h3 id="http2_connect_mode">http2_connect_mode</h3>
+<p>Selects the CONNECT request format for HTTP/2, including fallback from HTTP/3.</p>
+<ul>
+<li><code>extended</code> (default) uses Extended CONNECT with <a href="#protocol">protocol</a> and <a href="#path">path</a>.</li>
+<li><code>plain</code> sends a regular CONNECT request to the host and port. It omits <code>:protocol</code>, <code>:scheme</code> and <code>:path</code> and does not add the <code>Capsule-Protocol</code> header.
+  Use <a href="#headers">headers</a> for any headers required by the server.</li>
+</ul>
+<h3 id="capsule_include_context_id">capsule_include_context_id</h3>
+<p>Include Context ID 0 before each IP packet in DATAGRAM capsules. Enabled by default.</p>
+<p>Disable this option for servers that send and receive raw IP packets in DATAGRAM capsules.
+Native HTTP/3 datagrams always include the Context ID.</p>
 <h3 id="tls">tls</h3>
 <p>TLS configuration, see <a href="/configuration/shared/tls/#outbound">TLS</a>.</p>
 <p>Required for HTTP/3.</p>
+<h3 id="address">address</h3>
+<p>Static local tunnel addresses in CIDR notation, for example <code>192.0.2.2/32</code> and <code>2001:db8::2/128</code>.</p>
+<p>If empty, the client requests addresses from the server.
+When configured, the client uses these addresses on every connection and ignores address assignments from the server.
+The client accepts packets destined for these prefixes in addition to <a href="#advertise_routes">advertise_routes</a>.</p>
 <h3 id="advertise_routes">advertise_routes</h3>
 <p>List of IP prefixes to advertise to the server.</p>
 <p>The server will route traffic for these prefixes into this endpoint, where it is handled as inbound traffic.</p>

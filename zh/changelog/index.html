@@ -94,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1150-alpha18" class="md-skip">
+        <a href="#1150-beta1" class="md-skip">
           跳转至
         </a>
       
@@ -581,6 +581,17 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1150-beta1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.15.0-beta.1
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#1150-alpha18" class="md-nav__link">
@@ -7534,6 +7545,8 @@
       
         
       
+        
+      
     
     
     
@@ -8029,6 +8042,36 @@
     
   
     OpenVPN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/dns/server/ikev2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4c1.11 0 2 .89 2 2v12c0 1.11-.89 2-2 2H4c-1.11 0-2-.89-2-2V6c0-1.11.89-2 2-2zM8.5 15V9H7.25v3.5L4.75 9H3.5v6h1.25v-3.5L7.3 15zm5-4.74V9h-4v6h4v-1.25H11v-1.11h2.5v-1.26H11v-1.12zm7 3.74V9h-1.25v4.5h-1.12V10h-1.25v3.5h-1.13V9H14.5v5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    IKEv2
   
 
     
@@ -9784,6 +9827,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -9969,6 +10016,62 @@
     
   
     OpenVPN Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/endpoint/ikev2-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IKEv2 Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/endpoint/ikev2-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IKEv2 Server
   
 
     
@@ -12178,6 +12281,17 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1150-beta1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.15.0-beta.1
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#1150-alpha18" class="md-nav__link">
@@ -17570,6 +17684,19 @@
 
   <h1>更新日志</h1>
 
+<h4 id="1150-beta1">1.15.0-beta.1</h4>
+<ul>
+<li>Add IKEv2 client and server support <strong>1</strong></li>
+<li>Improve MASQUE client interoperability <strong>2</strong></li>
+<li>Fixes and improvements</li>
+</ul>
+<p><strong>1</strong>:</p>
+<p>The new <a href="/configuration/endpoint/ikev2-client/">IKEv2 Client</a> and
+<a href="/configuration/endpoint/ikev2-server/">IKEv2 Server</a> endpoints provide IKEv2/IPsec VPN support.
+The new <a href="/configuration/dns/server/ikev2/">IKEv2 DNS server</a> uses DNS settings provided by the VPN server.</p>
+<p><strong>2</strong>:</p>
+<p>The <a href="/configuration/endpoint/masque-client/">MASQUE Client</a> now supports static tunnel addresses
+and new protocol options for compatibility with more servers.</p>
 <h4 id="1150-alpha18">1.15.0-alpha.18</h4>
 <ul>
 <li>Add reauthentication support for Tailscale endpoint <strong>1</strong></li>

@@ -2123,6 +2123,8 @@
       
         
       
+        
+      
     
     
     
@@ -2618,6 +2620,36 @@
     
   
     OpenVPN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dns/server/ikev2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4c1.11 0 2 .89 2 2v12c0 1.11-.89 2-2 2H4c-1.11 0-2-.89-2-2V6c0-1.11.89-2 2-2zM8.5 15V9H7.25v3.5L4.75 9H3.5v6h1.25v-3.5L7.3 15zm5-4.74V9h-4v6h4v-1.25H11v-1.11h2.5v-1.26H11v-1.12zm7 3.74V9h-1.25v4.5h-1.12V10h-1.25v3.5h-1.13V9H14.5v5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    IKEv2
   
 
     
@@ -5039,6 +5071,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -5227,6 +5263,62 @@
     
   
     OpenVPN Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../endpoint/ikev2-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IKEv2 Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../endpoint/ikev2-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IKEv2 Server
   
 
     
@@ -8460,7 +8552,7 @@
 <div class="admonition question">
 <p class="admonition-title">自 sing-box 1.13.0 起</p>
 </div>
-<p>匹配制定出站的首选路由。</p>
+<p>匹配指定出站的首选路由。</p>
 <table>
 <thead>
 <tr>
@@ -8476,6 +8568,14 @@
 <tr>
 <td><code>wireguard</code></td>
 <td>匹配对端的 allowed IPs</td>
+</tr>
+<tr>
+<td><code>ikev2-client</code></td>
+<td>匹配协商的路由和分流 DNS 域名</td>
+</tr>
+<tr>
+<td><code>ikev2-server</code></td>
+<td>匹配分配给客户端的地址</td>
 </tr>
 <tr>
 <td><code>bridge</code></td>
@@ -8520,6 +8620,10 @@
 <td><code>openconnect</code></td>
 <td>匹配 VPN 服务器推送的 DNS 服务器</td>
 </tr>
+<tr>
+<td><code>ikev2</code></td>
+<td>匹配 VPN 服务器推送的 DNS 服务器</td>
+</tr>
 </tbody>
 </table>
 <h4 id="dns_search_domain">dns_search_domain</h4>
@@ -8558,6 +8662,10 @@
 <tr>
 <td><code>openconnect</code></td>
 <td>匹配 VPN 服务器推送的搜索域</td>
+</tr>
+<tr>
+<td><code>ikev2</code></td>
+<td>匹配 VPN 服务器推送的分流 DNS 域名</td>
 </tr>
 </tbody>
 </table>

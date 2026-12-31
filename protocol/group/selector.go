@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"net"
+	"sync/atomic"
 
 	"github.com/sagernet/sing-box/adapter"
 	"github.com/sagernet/sing-box/adapter/outbound"
@@ -45,6 +46,7 @@ type Selector struct {
 	history                      *urltest.HistoryStorage
 	interruptGroup               *interrupt.Group
 	interruptExternalConnections bool
+	checking                     atomic.Bool
 }
 
 func NewSelector(ctx context.Context, router adapter.Router, logger log.ContextLogger, tag string, options option.SelectorOutboundOptions) (adapter.Outbound, error) {
@@ -217,6 +219,16 @@ func (s *Selector) All() []string {
 
 func (s *Selector) Selected(network string) adapter.Outbound {
 	return s.selected.Load()
+}
+
+func (g *Selector) URLTest(ctx context.Context, url string) (map[string]uint16, error) {
+	if g.checking.Swap(true) {
+		return make(map[string]uint16), nil
+	}
+	defer g.checking.Store(false)
+	result := urlTestOutbounds(ctx, g.outbound, g.history, g.logger, g.outbounds, url, 0, true)
+	g.history.NotifyUpdated()
+	return result, nil
 }
 
 func (s *Selector) AttachConnection(closer io.Closer) func() {

@@ -155,15 +155,16 @@ type OutboundGroup interface {
 	Selected(network string) Outbound
 	AttachConnection(closer io.Closer) (detach func())
 	UpdateOutbounds(tag string) error
-}
-
-type URLTestGroup interface {
-	OutboundGroup
-	URLTest(ctx context.Context) (map[string]uint16, error)
-	RefreshProviderSelected(tag string)
-	PerformUpdateCheck()
+	URLTest(ctx context.Context, url string) (map[string]uint16, error)
 }
 
 type SelectorGroup interface {
 	OutboundGroup
 }
+
+type URLTestGroup interface {
+	OutboundGroup
+	RefreshProviderSelected(tag string)
+	PerformUpdateCheck()
+}
+

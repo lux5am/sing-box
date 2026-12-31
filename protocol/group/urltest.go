@@ -220,8 +220,8 @@ func (s *URLTest) References() ([]string, []string) {
 	return references, nil
 }
 
-func (s *URLTest) URLTest(ctx context.Context) (map[string]uint16, error) {
-	return s.group.URLTest(ctx)
+func (s *URLTest) URLTest(ctx context.Context, url string) (map[string]uint16, error) {
+	return s.group.URLTest(ctx, url)
 }
 
 func (s *URLTest) CheckOutbounds() {
@@ -494,19 +494,19 @@ func (g *URLTestGroup) loopCheck(ticker *time.Ticker, closeChan <-chan struct{})
 }
 
 func (g *URLTestGroup) CheckOutbounds(ctx context.Context, force bool) {
-	_, _ = g.urlTest(ctx, force)
+	_, _ = g.urlTest(ctx, g.link, force)
 }
 
-func (g *URLTestGroup) URLTest(ctx context.Context) (map[string]uint16, error) {
-	return g.urlTest(ctx, true)
+func (g *URLTestGroup) URLTest(ctx context.Context, url string) (map[string]uint16, error) {
+	return g.urlTest(ctx, url, true)
 }
 
-func (g *URLTestGroup) urlTest(ctx context.Context, force bool) (map[string]uint16, error) {
+func (g *URLTestGroup) urlTest(ctx context.Context, url string, force bool) (map[string]uint16, error) {
 	if g.checking.Swap(true) {
 		return make(map[string]uint16), nil
 	}
 	defer g.checking.Store(false)
-	result := urlTestOutbounds(ctx, g.outbound, g.history, g.logger, g.outbounds, g.link, g.interval, force)
+	result := urlTestOutbounds(ctx, g.outbound, g.history, g.logger, g.outbounds, url, g.interval, force)
 	g.performUpdateCheck()
 	g.history.NotifyUpdated()
 	g.access.Lock()
@@ -577,7 +577,7 @@ func (b *urlTestBatch) test(outbounds []adapter.Outbound, link string, interval 
 			b.checked[tag] = true
 			b.groups = append(b.groups, nested)
 			b.batch.Go(tag, func() (any, error) {
-				nestedResult, _ := nested.group.urlTest(b.ctx, force)
+				nestedResult, _ := nested.group.urlTest(b.ctx, link, force)
 				b.access.Lock()
 				maps.Copy(b.result, nestedResult)
 				b.access.Unlock()
